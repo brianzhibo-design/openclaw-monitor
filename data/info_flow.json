@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-03-13T09:30:00+08:00",
+  "source": "demo-seed",
+  "events": [
+    {
+      "event_id": "EVT-0001",
+      "time": "2026-03-13T09:24:40+08:00",
+      "type": "dispatch",
+      "level": "high",
+      "summary": "Dashboard refresh task started with updated UX priority.",
+      "source": "control-plane",
+      "task_id": "TASK-UI-001",
+      "agent_id": "agent-alpha",
+      "evidence_kind": "private",
+      "evidence_ref": "demo://task/TASK-UI-001"
+    },
+    {
+      "event_id": "EVT-0002",
+      "time": "2026-03-13T09:25:22+08:00",
+      "type": "analysis",
+      "level": "medium",
+      "summary": "Current dashboard structure and density baseline collected.",
+      "source": "ui-worker",
+      "task_id": "TASK-UI-001",
+      "agent_id": "agent-alpha",
+      "evidence_kind": "repo",
+      "evidence_ref": "monitor/agents-dashboard.html"
+    },
+    {
+      "event_id": "EVT-0003",
+      "time": "2026-03-13T09:26:01+08:00",
+      "type": "risk",
+      "level": "high",
+      "summary": "Some active items still lack verifiable evidence references.",
+      "source": "task-feed",
+      "task_id": "TASK-QA-014",
+      "agent_id": "agent-gamma",
+      "evidence_kind": "none",
+      "evidence_ref": ""
+    },
+    {
+      "event_id": "EVT-0004",
+      "time": "2026-03-13T09:27:18+08:00",
+      "type": "decision",
+      "level": "medium",
+      "summary": "View hierarchy adjusted to prioritize clarity over feature density.",
+      "source": "control-plane",
+      "task_id": "TASK-UI-001",
+      "agent_id": "agent-alpha",
+      "evidence_kind": "private",
+      "evidence_ref": "demo://spec/dashboard-layout-v1"
+    },
+    {
+      "event_id": "EVT-0005",
+      "time": "2026-03-13T09:28:35+08:00",
+      "type": "progress",
+      "level": "low",
+      "summary": "Cockpit theme and compact timeline module applied.",
+      "source": "ui-worker",
+      "task_id": "TASK-UI-001",
+      "agent_id": "agent-alpha",
+      "evidence_kind": "repo",
+      "evidence_ref": "monitor/data/info_flow.json"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-03-13T10:20:00+08:00",
+  "task_count": 4,
+  "repo_count": 3,
+  "snapshots": {
+    "/workspace/demo-app": {
+      "repo_path": "/workspace/demo-app",
+      "branch": "main",
+      "tracked_files_changed": 3,
+      "untracked_files": 1,
+      "files": [
+        {
+          "status": "M",
+          "path": "monitor/README.md",
+          "untracked": false
+        },
+        {
+          "status": "M",
+          "path": "monitor/data/tasks.json",
+          "untracked": false
+        },
+        {
+          "status": "M",
+          "path": "monitor/data/code_changes.json",
+          "untracked": false
+        },
+        {
+          "status": "??",
+          "path": "monitor/release-checklist.md",
+          "untracked": true
+        }
+      ],
+      "recent_commits": [
+        {
+          "hash": "c34a901",
+          "author": "contributor-a",
+          "subject": "docs: update public demo instructions"
+        },
+        {
+          "hash": "8b22d1f",
+          "author": "contributor-b",
+          "subject": "chore: refresh demo seed data"
+        }
+      ],
+      "line_stats": {
+        "added": 126,
+        "deleted": 48
+      }
+    },
+    "/workspace/demo-app/frontend": {
+      "repo_path": "/workspace/demo-app/frontend",
+      "branch": "main",
+      "tracked_files_changed": 1,
+      "untracked_files": 0,
+      "files": [
+        {
+          "status": "M",
+          "path": "agents-dashboard.html",
+          "untracked": false
+        }
+      ],
+      "recent_commits": [
+        {
+          "hash": "27fb0a2",
+          "author": "contributor-c",
+          "subject": "style: tighten spacing in cards"
+        }
+      ],
+      "line_stats": {
+        "added": 22,
+        "deleted": 9
+      }
+    },
+    "/workspace/demo-app/backend": {
+      "repo_path": "/workspace/demo-app/backend",
+      "branch": "main",
+      "tracked_files_changed": 2,
+      "untracked_files": 0,
+      "files": [
+        {
+          "status": "M",
+          "path": "scripts/export_feed.py",
+          "untracked": false
+        },
+        {
+          "status": "M",
+          "path": "tests/test_feed_schema.py",
+          "untracked": false
+        }
+      ],
+      "recent_commits": [
+        {
+          "hash": "611aa74",
+          "author": "contributor-d",
+          "subject": "feat: add schema validation for dashboard feed"
+        }
+      ],
+      "line_stats": {
+        "added": 55,
+        "deleted": 12
+      }
+    }
+  }
+}

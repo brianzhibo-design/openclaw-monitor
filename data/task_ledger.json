@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-03-13T10:20:00+08:00",
+  "source": "task_upsert",
+  "tasks": [
+    {
+      "task_id": "DEMO-PLAT-001",
+      "agent_id": "main",
+      "runtime_agent_id": "main",
+      "owner_cn": "主协调员",
+      "duty": "Coordination",
+      "status": "DONE",
+      "task_content": "Initialize demo workspace",
+      "eta": "Completed",
+      "blockers": "None",
+      "repo_path": "/workspace/demo-app",
+      "updated_at": "2026-03-13T09:55:00+08:00"
+    },
+    {
+      "task_id": "DEMO-FE-002",
+      "agent_id": "frontend",
+      "runtime_agent_id": "frontend",
+      "owner_cn": "前端工程师",
+      "duty": "UI Implementation",
+      "status": "DOING",
+      "task_content": "Polish status cards and typography",
+      "eta": "Today 18:00",
+      "blockers": "Waiting for final wording review",
+      "repo_path": "/workspace/demo-app/frontend",
+      "updated_at": "2026-03-13T10:05:00+08:00"
+    },
+    {
+      "task_id": "DEMO-BE-003",
+      "agent_id": "backend",
+      "runtime_agent_id": "backend",
+      "owner_cn": "后端工程师",
+      "duty": "API/Data",
+      "status": "TODO",
+      "task_content": "Expose consolidated JSON feed",
+      "eta": "Tomorrow 10:00",
+      "blockers": "Dependency review pending",
+      "repo_path": "/workspace/demo-app/backend",
+      "updated_at": "2026-03-13T09:50:00+08:00"
+    },
+    {
+      "task_id": "DEMO-QA-004",
+      "agent_id": "qa",
+      "runtime_agent_id": "qa",
+      "owner_cn": "测试工程师",
+      "duty": "Quality Gate",
+      "status": "BLOCKED",
+      "task_content": "Regression check for dashboard behavior",
+      "eta": "After data patch",
+      "blockers": "Awaiting backend mock data fix",
+      "repo_path": "/workspace/demo-app/qa",
+      "updated_at": "2026-03-13T10:00:00+08:00"
+    }
+  ]
+}

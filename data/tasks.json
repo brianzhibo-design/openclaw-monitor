@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-03-13T10:20:00+08:00",
+  "source": "demo_seed",
+  "tasks": [
+    {
+      "task_id": "DEMO-PLAT-001",
+      "agent_id": "main",
+      "runtime_agent_id": "main",
+      "title": "Initialize demo workspace",
+      "owner": "Main Operator",
+      "owner_cn": "主协调员",
+      "duty": "Coordination",
+      "repo_path": "/workspace/demo-app",
+      "status": "DONE",
+      "goal": "Prepare baseline files and sample data",
+      "progress": 100,
+      "progress_source": "checklist_completion",
+      "progress_confidence": "high",
+      "evidence_ref": {
+        "type": "demo_note",
+        "note": "Seed data prepared"
+      },
+      "task_content": "Initialize demo workspace",
+      "blockers": "None",
+      "eta": "Completed",
+      "acceptance_criteria": [
+        "Dashboard opens via static server",
+        "No private identifiers in demo package"
+      ],
+      "last_status_change": "2026-03-13T09:55:00+08:00",
+      "runtime_status": "IDLE",
+      "runtime_last_status_change": "2026-03-13T09:55:00+08:00",
+      "runtime_goal": "live-lock=IDLE | age=0s",
+      "runtime_age_seconds": 0
+    },
+    {
+      "task_id": "DEMO-FE-002",
+      "agent_id": "frontend",
+      "runtime_agent_id": "frontend",
+      "title": "Polish status cards and typography",
+      "owner": "Frontend Engineer",
+      "owner_cn": "前端工程师",
+      "duty": "UI Implementation",
+      "repo_path": "/workspace/demo-app/frontend",
+      "status": "DOING",
+      "goal": "Keep blue-white minimal dashboard style",
+      "progress": 72,
+      "progress_source": "checklist_completion",
+      "progress_confidence": "medium",
+      "evidence_ref": {
+        "type": "demo_note",
+        "note": "Visual spacing pass in progress"
+      },
+      "task_content": "Polish status cards and typography",
+      "blockers": "Waiting for final wording review",
+      "eta": "Today 18:00",
+      "acceptance_criteria": [
+        "No major layout shift on 1280px and above",
+        "Color contrast passes accessibility check"
+      ],
+      "last_status_change": "2026-03-13T10:05:00+08:00",
+      "runtime_status": "DOING",
+      "runtime_last_status_change": "2026-03-13T10:05:00+08:00",
+      "runtime_goal": "live-lock=DOING | age=180s",
+      "runtime_age_seconds": 180
+    },
+    {
+      "task_id": "DEMO-BE-003",
+      "agent_id": "backend",
+      "runtime_agent_id": "backend",
+      "title": "Expose consolidated JSON feed",
+      "owner": "Backend Engineer",
+      "owner_cn": "后端工程师",
+      "duty": "API/Data",
+      "repo_path": "/workspace/demo-app/backend",
+      "status": "TODO",
+      "goal": "Generate task and code snapshot feeds",
+      "progress": null,
+      "progress_source": "unknown",
+      "progress_confidence": "unknown",
+      "evidence_ref": null,
+      "task_content": "Expose consolidated JSON feed",
+      "blockers": "Dependency review pending",
+      "eta": "Tomorrow 10:00",
+      "acceptance_criteria": [
+        "Output format matches README data contract"
+      ],
+      "last_status_change": "2026-03-13T09:50:00+08:00",
+      "runtime_status": "IDLE",
+      "runtime_last_status_change": "2026-03-13T09:50:00+08:00",
+      "runtime_goal": "live-lock=IDLE | age=0s",
+      "runtime_age_seconds": 0
+    },
+    {
+      "task_id": "DEMO-QA-004",
+      "agent_id": "qa",
+      "runtime_agent_id": "qa",
+      "title": "Regression check for dashboard behavior",
+      "owner": "QA Engineer",
+      "owner_cn": "测试工程师",
+      "duty": "Quality Gate",
+      "repo_path": "/workspace/demo-app/qa",
+      "status": "BLOCKED",
+      "goal": "Verify filters, sorting, and event rendering",
+      "progress": 45,
+      "progress_source": "test_pass_rate",
+      "progress_confidence": "high",
+      "evidence_ref": {
+        "type": "session_jsonl_text_match",
+        "metric": "test_ratio",
+        "matched_text": "pytest 9/20"
+      },
+      "task_content": "Regression check for dashboard behavior",
+      "blockers": "Awaiting backend mock data fix",
+      "eta": "After data patch",
+      "acceptance_criteria": [
+        "All critical checks pass",
+        "No console errors in browser"
+      ],
+      "last_status_change": "2026-03-13T10:00:00+08:00",
+      "runtime_status": "IDLE",
+      "runtime_last_status_change": "2026-03-13T10:00:00+08:00",
+      "runtime_goal": "live-lock=IDLE | age=0s",
+      "runtime_age_seconds": 0
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Overview</title>
+  <style>
+    :root {
+      --bg: #f5f8ff;
+      --bg-soft: #eef3ff;
+      --panel: #ffffff;
+      --panel-soft: #f8fbff;
+      --line: #dce6f7;
+      --line-strong: #c9d8f3;
+      --text: #163252;
+      --muted: #5f7799;
+      --accent: #2f7dff;
+      --accent-soft: #e8f1ff;
+      --ok: #1f9d67;
+      --warn: #d18a00;
+      --danger: #c73c5f;
+      --shadow: 0 6px 18px rgba(21, 60, 120, .08);
+      --shadow-soft: 0 2px 10px rgba(26, 72, 140, .06);
+      --focus-ring: 0 0 0 3px rgba(47, 125, 255, .18);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6ff 100%);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .wrap { max-width: 1280px; margin: 22px auto 34px; padding: 0 20px; }
+
+    .section {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
+    }
+
+    .section:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+    .section-head {
+      padding: 15px 18px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .section-body { padding: 0 18px 18px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .title { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .005em; }
+    .meta { color: var(--muted); font-size: 12px; margin-top: 5px; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel-soft);
+      color: #54729a; font-size: 12px;
+    }
+    .chip.live { color: #237a56; border-color: #bde4d2; background: #eef9f3; }
+    .chip.offline { color: #b53d5f; border-color: #efc5d2; background: #fff3f6; }
+
+    .metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .metric {
+      border: 1px solid var(--line); background: var(--panel-soft);
+      border-radius: 12px; padding: 12px 12px 11px;
+    }
+    .metric.primary {
+      background: linear-gradient(135deg, #f0f6ff 0%, #f8fbff 100%);
+      border-color: #c9dcff;
+    }
+    .metric .k { color: var(--muted); font-size: 11px; }
+    .metric .v { margin-top: 3px; font-size: 23px; line-height: 1.2; font-weight: 700; color: #1b3f72; }
+
+    .decision-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .decision-box, .focus-box {
+      border: 1px solid var(--line); border-radius: 12px; background: var(--panel-soft); padding: 12px;
+    }
+    .focus-list { display: flex; flex-direction: column; gap: 8px; }
+    .focus-item {
+      border: 1px solid #d5e2f8; background: #f6faff; border-radius: 10px; padding: 9px;
+      display: grid; grid-template-columns: 78px 1fr auto; gap: 8px;
+      cursor: pointer;
+      transition: background .18s var(--ease-out), border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
+    }
+    .focus-item:hover { border-color: #bdd3f7; background: #edf5ff; box-shadow: var(--shadow-soft); }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid #d4e3fa;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #f9fbff;
+      padding: 2px;
+      gap: 2px;
+    }
+    .segmented button {
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: background .2s var(--ease-out), color .2s var(--ease-out), box-shadow .2s var(--ease-out);
+    }
+    .segmented button:hover { color: #2454a2; background: #eef4ff; }
+    .segmented button.active { background: #fff; color: #1d56b1; font-weight: 700; box-shadow: 0 1px 2px rgba(35, 77, 146, .16); }
+
+    .task-list.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .task-list.table { border: 1px solid var(--line); border-radius: 12px; overflow: auto; background: #fff; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      transition: transform .18s var(--ease-out), border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
+    }
+    .card:hover { transform: translateY(-1px); border-color: #bfd4f6; box-shadow: 0 8px 20px rgba(40, 90, 170, .08); }
+    .card.focused { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(47,125,255,.22) inset; }
+
+    .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 7px; }
+    .task-title { margin: 0; font-size: 14px; font-weight: 620; color: #163252; }
+    .muted { color: var(--muted); }
+    .small { font-size: 12px; }
+
+    .badge { font-size: 10px; letter-spacing: .04em; border-radius: 999px; padding: 2px 8px; border: 1px solid transparent; font-weight: 700; }
+    .badge.TODO { background: #edf3ff; color: #375f9b; border-color: #cfe0ff; }
+    .badge.DOING { background: #e6f0ff; color: #1f5fc7; border-color: #bed6ff; }
+    .badge.DONE { background: #e8f7ef; color: #257a56; border-color: #bfe9d3; }
+    .badge.BLOCKED { background: #fdeef2; color: #b53d5f; border-color: #f6c7d5; }
+    .badge.IDLE { background: #eef2f8; color: #63748d; border-color: #d6deea; }
+
+    .evidence { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; }
+    .evidence.trusted { color: #1f7f5a; border-color: #b9e5d2; background: #eaf8f1; }
+    .evidence.review { color: #a36b00; border-color: #f0d49a; background: #fff7e6; }
+    .evidence.none { color: #a54761; border-color: #f0c2d0; background: #fff1f5; }
+    .evidence.private { color: #5d54a0; border-color: #d5d0f7; background: #f3f1ff; }
+    .evidence.repo { color: #236a9a; border-color: #bfdff5; background: #edf7ff; }
+
+    .progress { height: 8px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #edf3fe; }
+    .progress > span { height: 100%; display: block; background: linear-gradient(90deg, #2f7eff, #79b2ff); }
+
+    table.overview { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 12px; }
+    table.overview th, table.overview td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; white-space: nowrap; }
+    table.overview th { position: sticky; top: 0; background: #f6f9ff; color: var(--muted); font-size: 11px; letter-spacing: .03em; }
+    tr.focused td { background: #eff5ff; }
+
+    .timeline { display: flex; flex-direction: column; gap: 8px; }
+    .event { border: 1px solid #e2ebfa; border-radius: 10px; background: #fcfdff; padding: 9px; display: grid; grid-template-columns: 56px 80px 1fr auto; gap: 8px; align-items: center; }
+    .lvl-high { color: #b53d5f; }
+    .lvl-medium { color: #a36b00; }
+    .lvl-low { color: #2b73b1; }
+
+    .secondary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    button:focus-visible,
+    .focus-item:focus-visible,
+    .card:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    @media (max-width: 1120px) {
+      .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .decision-grid, .secondary-grid { grid-template-columns: 1fr; }
+      .task-list.cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .event, .focus-item { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="section">
+      <div class="section-head topbar">
+        <div>
+          <h1 class="title">Operations Overview</h1>
+          <div id="meta" class="meta">Loading...</div>
+        </div>
+        <div>
+          <span class="chip" id="rtStatus">Realtime connecting...</span>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="topMetrics" class="metrics"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Priority Focus</h2></div>
+      <div class="section-body decision-grid">
+        <div class="decision-box">
+          <div class="small muted" style="margin-bottom:6px;">Decision Hint</div>
+          <div id="decisionHint">No urgent signals.</div>
+        </div>
+        <div class="focus-box">
+          <div class="small muted" style="margin-bottom:6px;">Immediate Actions</div>
+          <div id="focusList" class="focus-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Task Workspace</h2>
+        <div class="segmented" role="tablist" aria-label="view">
+          <button id="viewCards" type="button">Cards</button>
+          <button id="viewTable" type="button">Table</button>
+          <button id="viewEmployees" type="button">Operators</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div id="taskGrid" class="task-list table"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Secondary Signals</h2></div>
+      <div class="section-body secondary-grid">
+        <div>
+          <div class="small muted" style="margin-bottom:8px;">Lightweight Event Stream</div>
+          <div id="timeline" class="timeline"></div>
+        </div>
+        <div>
+          <div class="small muted" style="margin-bottom:8px;">Status Mix</div>
+          <div id="statusChips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TASKS_URL = './data/tasks.json';
+    const CODE_URL = './data/code_changes.json';
+    const INFO_URL = './data/info_flow.json';
+
+    let latestTasks = null;
+    let latestCode = null;
+    let latestInfo = null;
+    let currentView = localStorage.getItem('oc_task_view') || 'table';
+    let focusTaskId = null;
+    let sse = null;
+
+    const aliasMap = new Map();
+    let aliasCounter = 1;
+
+    function escapeHtml(s = '') { return String(s).replace(/[&<>\"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+    function first(...vals){ for(const v of vals){ if(v===null||v===undefined) continue; const s=String(v).trim(); if(s) return s; } return ''; }
+    function toMs(v){ const t = Date.parse(v || ''); return Number.isFinite(t) ? t : 0; }
+    function basenamePath(p){ const s = String(p || ''); if(!s) return '-'; return s.split(/[\\/]/).filter(Boolean).pop() || '-'; }
+
+    function getAlias(raw, prefix='Operator') {
+      const key = String(raw || '').trim();
+      if (!key) return `${prefix}-Unknown`;
+      if (!aliasMap.has(key)) aliasMap.set(key, `${prefix}-${aliasCounter++}`);
+      return aliasMap.get(key);
+    }
+
+    function normalizeTask(task, idx) {
+      const ownerRaw = first(task.owner, task.owner_cn, task.agent_id, task.agentId, task.assignee, 'unknown');
+      const agentRaw = first(task.agent_id, task.agentId, task.agent, ownerRaw, `a-${idx+1}`);
+      return {
+        task_id: first(task.task_id, task.taskId, task.id, `task-${idx+1}`),
+        title: first(task.title, task.task_content, task.name, 'Untitled task'),
+        task_content: first(task.task_content, task.content, task.description, task.title, 'No details'),
+        status: first(task.status, task.state, 'TODO').toUpperCase(),
+        updated_at: first(task.updated_at, task.runtime_last_status_change, task.last_status_change, '-'),
+        eta: first(task.eta, '-'),
+        blockers: first(task.blockers, 'None'),
+        owner_alias: getAlias(ownerRaw, 'Operator'),
+        agent_alias: getAlias(agentRaw, 'Agent'),
+        duty: first(task.duty, 'Unspecified'),
+        repo_alias: basenamePath(task.repo_path),
+        progress: Number.isFinite(Number(task.progress)) ? Math.max(0, Math.min(100, Math.round(Number(task.progress)))) : null,
+        progress_confidence: String(task.progress_confidence || '').toLowerCase(),
+        evidence_ref: task.evidence_ref,
+        evidence_kind: String(task.evidence_kind || '').toLowerCase()
+      };
+    }
+
+    function evidenceTag(task) {
+      const conf = task.progress_confidence;
+      const hasRef = !!task.evidence_ref;
+      if (task.evidence_kind === 'private') return { cls:'private', text:'Private Evidence' };
+      if (task.evidence_kind === 'repo') return { cls:'repo', text:'Repo Evidence' };
+      if (!hasRef) return { cls:'none', text:'No Evidence' };
+      if (conf === 'high') return { cls:'trusted', text:'Trusted' };
+      if (conf === 'medium' || conf === 'low') return { cls:'review', text:'Needs Review' };
+      return { cls:'review', text:'Needs Review' };
+    }
+
+    function progressLabel(t) {
+      if (t.progress !== null) return `${t.progress}%`;
+      if (t.status === 'DOING') return 'In Progress';
+      if (t.status === 'DONE') return 'Completed';
+      return 'Pending';
+    }
+
+    function buildActionQueue(tasks) {
+      const active = tasks.filter(t => !['DONE', 'IDLE'].includes(t.status));
+      const blocked = active.filter(t => t.status === 'BLOCKED' || !/^none$/i.test(String(t.blockers || '').trim()));
+      return blocked.slice(0, 3);
+    }
+
+    function buildTopMetrics(tasks, events) {
+      const counts = tasks.reduce((a,t)=>{a[t.status]=(a[t.status]||0)+1;return a;},{});
+      const trusted = tasks.filter(t => evidenceTag(t).cls === 'trusted' || evidenceTag(t).cls === 'repo').length;
+      const highEvents = events.filter(e => String(e.level).toLowerCase() === 'high').length;
+      return [
+        { k:'Active', v: (counts.DOING||0)+(counts.BLOCKED||0)+(counts.TODO||0), primary: true },
+        { k:'Blocked', v: counts.BLOCKED||0 },
+        { k:'Evidence Coverage', v: `${tasks.length?Math.round(trusted*100/tasks.length):0}%` },
+        { k:'High Signals', v: highEvents },
+        { k:'Total Tasks', v: tasks.length }
+      ];
+    }
+
+    function renderTop(tasks, events) {
+      const top = document.getElementById('topMetrics');
+      const metrics = buildTopMetrics(tasks, events);
+      top.innerHTML = metrics.map(m => `<div class="metric ${m.primary ? 'primary' : ''}"><div class="k">${escapeHtml(m.k)}</div><div class="v">${escapeHtml(m.v)}</div></div>`).join('');
+
+      const focus = buildActionQueue(tasks);
+      document.getElementById('focusList').innerHTML = focus.length ? focus.map(t => `
+        <div class="focus-item" data-focus-task="${escapeHtml(t.task_id)}" role="button" tabindex="0" aria-label="Focus task ${escapeHtml(t.task_id)}">
+          <div><span class="badge ${escapeHtml(t.status)}">${escapeHtml(t.status)}</span></div>
+          <div class="truncate" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
+          <div class="small muted">${escapeHtml(t.owner_alias)}</div>
+        </div>
+      `).join('') : '<div class="muted small">No immediate action required.</div>';
+
+      const hint = focus.length
+        ? `Prioritize ${focus[0].task_id}: unblock first, then re-check active workload balance.`
+        : 'System is stable. Keep monitoring active tasks and evidence quality.';
+      document.getElementById('decisionHint').textContent = hint;
+
+      document.querySelectorAll('[data-focus-task]').forEach(el => {
+        const pickTask = () => {
+          focusTaskId = el.getAttribute('data-focus-task');
+          renderAll();
+        };
+        el.addEventListener('click', pickTask);
+        el.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            pickTask();
+          }
+        });
+      });
+    }
+
+    function renderCards(tasks) {
+      return tasks.map(t => {
+        const ev = evidenceTag(t);
+        const focused = focusTaskId && focusTaskId === t.task_id;
+        return `
+          <div class="card ${focused ? 'focused' : ''}">
+            <div class="row">
+              <h3 class="task-title truncate" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</h3>
+              <span class="badge ${escapeHtml(t.status)}">${escapeHtml(t.status)}</span>
+            </div>
+            <div class="small muted" style="margin-bottom:6px;">${escapeHtml(t.task_id)} · ${escapeHtml(t.owner_alias)} · ${escapeHtml(t.agent_alias)}</div>
+            <div class="small" style="margin-bottom:6px;">${escapeHtml(t.task_content)}</div>
+            <div class="row" style="margin:0 0 6px;">
+              <span class="evidence ${ev.cls}">${ev.text}</span>
+              <span class="small muted">repo: ${escapeHtml(t.repo_alias)}</span>
+            </div>
+            <div class="small muted" style="margin-bottom:4px;">Progress: ${progressLabel(t)}</div>
+            <div class="progress"><span style="width:${t.progress ?? (t.status==='DONE'?100:(t.status==='DOING'?48:6))}%"></span></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTaskTable(tasks) {
+      const rows = tasks.map(t => {
+        const ev = evidenceTag(t);
+        const focused = focusTaskId && focusTaskId === t.task_id;
+        return `
+          <tr class="${focused ? 'focused' : ''}">
+            <td>${escapeHtml(t.task_id)}</td>
+            <td class="truncate" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</td>
+            <td>${escapeHtml(t.owner_alias)}</td>
+            <td>${escapeHtml(t.agent_alias)}</td>
+            <td><span class="badge ${escapeHtml(t.status)}">${escapeHtml(t.status)}</span></td>
+            <td><span class="evidence ${ev.cls}">${ev.text}</span></td>
+            <td>${escapeHtml(t.eta)}</td>
+            <td>${escapeHtml(t.updated_at)}</td>
+          </tr>
+        `;
+      }).join('');
+      return `<table class="overview"><thead><tr><th>Task</th><th>Title</th><th>Operator</th><th>Agent</th><th>Status</th><th>Evidence</th><th>ETA</th><th>Updated</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderOperatorTable(tasks) {
+      const map = new Map();
+      tasks.forEach(t => {
+        if (!map.has(t.agent_alias)) map.set(t.agent_alias, { agent:t.agent_alias, owner:t.owner_alias, duty:t.duty, tasks:[] });
+        map.get(t.agent_alias).tasks.push(t);
+      });
+      const list = [...map.values()].map(x => {
+        const current = x.tasks.sort((a,b)=>(toMs(b.updated_at)-toMs(a.updated_at)))[0];
+        return { ...x, current };
+      });
+
+      const rows = list.map(x => `
+        <tr class="${focusTaskId && x.current?.task_id===focusTaskId ? 'focused':''}">
+          <td>${escapeHtml(x.owner)}</td>
+          <td>${escapeHtml(x.agent)}</td>
+          <td>${escapeHtml(x.duty)}</td>
+          <td class="truncate" title="${escapeHtml(x.current?.title || '-')}">${escapeHtml(x.current?.title || '-')}</td>
+          <td><span class="badge ${escapeHtml(x.current?.status || 'IDLE')}">${escapeHtml(x.current?.status || 'IDLE')}</span></td>
+          <td>${x.tasks.length}</td>
+        </tr>
+      `).join('');
+
+      return `<table class="overview"><thead><tr><th>Operator</th><th>Agent</th><th>Role</th><th>Current Task</th><th>Status</th><th>Task Count</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function renderTimeline(events) {
+      const box = document.getElementById('timeline');
+      const lite = (events || []).slice(0, 5);
+      box.innerHTML = lite.length ? lite.map(e => {
+        const lvl = String(e.level || 'low').toLowerCase();
+        return `<div class="event"><div class="small muted">${escapeHtml(String(e.time||'').slice(11,16) || '--:--')}</div><div class="small lvl-${lvl}">${escapeHtml(String(e.type||'event').toUpperCase())}</div><div class="truncate" title="${escapeHtml(e.summary||'-')}">${escapeHtml(e.summary || '-')}</div><div class="small muted">${escapeHtml(e.source || '-')}</div></div>`;
+      }).join('') : '<div class="muted small">No events yet.</div>';
+    }
+
+    function renderStatusChips(tasks) {
+      const counts = tasks.reduce((a,t)=>{a[t.status]=(a[t.status]||0)+1;return a;},{});
+      const box = document.getElementById('statusChips');
+      box.innerHTML = ['DOING','BLOCKED','TODO','DONE','IDLE'].map(k => `<span class="chip">${k}: <b>${counts[k]||0}</b></span>`).join('');
+    }
+
+    function renderWorkspace(tasks) {
+      const grid = document.getElementById('taskGrid');
+      const c = document.getElementById('viewCards');
+      const t = document.getElementById('viewTable');
+      const e = document.getElementById('viewEmployees');
+      c.classList.toggle('active', currentView === 'cards');
+      t.classList.toggle('active', currentView === 'table');
+      e.classList.toggle('active', currentView === 'employees');
+
+      if (currentView === 'cards') {
+        grid.className = 'task-list cards';
+        grid.innerHTML = renderCards(tasks);
+      } else if (currentView === 'employees') {
+        grid.className = 'task-list table';
+        grid.innerHTML = renderOperatorTable(tasks);
+      } else {
+        grid.className = 'task-list table';
+        grid.innerHTML = renderTaskTable(tasks);
+      }
+    }
+
+    function renderAll() {
+      if (!latestTasks || !latestCode || !latestInfo) return;
+      const raw = latestTasks.tasks || latestTasks.records || [];
+      const tasks = (Array.isArray(raw) ? raw : []).map((x, i) => normalizeTask(x, i));
+      tasks.sort((a,b) => {
+        const rank = { BLOCKED:0, DOING:1, TODO:2, IDLE:3, DONE:4 };
+        const d = (rank[a.status] ?? 9) - (rank[b.status] ?? 9);
+        if (d) return d;
+        return toMs(b.updated_at) - toMs(a.updated_at);
+      });
+      const events = (latestInfo.events || []).slice().sort((a,b)=>toMs(b.time)-toMs(a.time));
+
+      document.getElementById('meta').textContent = `Tasks: ${tasks.length} · Updated: ${latestTasks.generated_at || '-'} · Event feed: ${events.length}`;
+      renderTop(tasks, events);
+      renderWorkspace(tasks);
+      renderTimeline(events);
+      renderStatusChips(tasks);
+    }
+
+    async function loadData() {
+      const [tr, cr, ir] = await Promise.all([
+        fetch(TASKS_URL + '?t=' + Date.now()),
+        fetch(CODE_URL + '?t=' + Date.now()),
+        fetch(INFO_URL + '?t=' + Date.now())
+      ]);
+      latestTasks = await tr.json();
+      latestCode = await cr.json();
+      latestInfo = await ir.json();
+      renderAll();
+    }
+
+    function bindViewSwitch() {
+      document.getElementById('viewCards').addEventListener('click', () => { currentView='cards'; localStorage.setItem('oc_task_view', currentView); renderAll(); });
+      document.getElementById('viewTable').addEventListener('click', () => { currentView='table'; localStorage.setItem('oc_task_view', currentView); renderAll(); });
+      document.getElementById('viewEmployees').addEventListener('click', () => { currentView='employees'; localStorage.setItem('oc_task_view', currentView); renderAll(); });
+    }
+
+    function setRtStatus(ok, text) {
+      const el = document.getElementById('rtStatus');
+      el.textContent = text;
+      el.classList.toggle('live', !!ok);
+      el.classList.toggle('offline', !ok);
+    }
+
+    function setupRealtime() {
+      try { if (sse) sse.close(); } catch(_) {}
+      sse = new EventSource('/monitor/stream');
+      setRtStatus(true, 'Realtime connected');
+      sse.onopen = () => setRtStatus(true, 'Realtime connected');
+      sse.onmessage = () => loadData().catch(err => setRtStatus(false, 'Realtime degraded'));
+      sse.onerror = () => setRtStatus(false, 'Realtime degraded');
+    }
+
+    bindViewSwitch();
+    loadData().catch(err => { document.getElementById('meta').textContent = 'Load failed'; });
+    setupRealtime();
+    setInterval(() => loadData().catch(()=>{}), 15000);
+  </script>
+</body>
+</html>
